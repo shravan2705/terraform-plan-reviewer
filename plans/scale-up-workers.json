@@ -1,0 +1,138 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.5",
+  "resource_changes": [
+    {
+      "address": "aws_instance.worker[0]",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "instance_type": "m5.large",
+          "ami": "ami-0def5678example",
+          "tags": {
+            "role": "queue-worker",
+            "env": "prod"
+          }
+        },
+        "after": {
+          "instance_type": "m5.4xlarge",
+          "ami": "ami-0def5678example",
+          "tags": {
+            "role": "queue-worker",
+            "env": "prod"
+          }
+        },
+        "after_unknown": {}
+      },
+      "index": 0
+    },
+    {
+      "address": "aws_instance.worker[1]",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "instance_type": "m5.large",
+          "ami": "ami-0def5678example",
+          "tags": {
+            "role": "queue-worker",
+            "env": "prod"
+          }
+        },
+        "after": {
+          "instance_type": "m5.4xlarge",
+          "ami": "ami-0def5678example",
+          "tags": {
+            "role": "queue-worker",
+            "env": "prod"
+          }
+        },
+        "after_unknown": {}
+      },
+      "index": 1
+    },
+    {
+      "address": "aws_instance.worker[2]",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "instance_type": "m5.large",
+          "ami": "ami-0def5678example",
+          "tags": {
+            "role": "queue-worker",
+            "env": "prod"
+          }
+        },
+        "after": {
+          "instance_type": "m5.4xlarge",
+          "ami": "ami-0def5678example",
+          "tags": {
+            "role": "queue-worker",
+            "env": "prod"
+          }
+        },
+        "after_unknown": {}
+      },
+      "index": 2
+    },
+    {
+      "address": "aws_nat_gateway.private_b",
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "private_b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "allocation_id": "eipalloc-0example",
+          "subnet_id": "subnet-0public-b-example",
+          "connectivity_type": "public"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_db_instance.analytics",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "analytics",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "identifier": "analytics-db",
+          "engine": "postgres",
+          "engine_version": "16.4",
+          "instance_class": "db.r6g.xlarge",
+          "allocated_storage": 500,
+          "storage_encrypted": false,
+          "deletion_protection": false
+        },
+        "after_unknown": {}
+      }
+    }
+  ]
+}

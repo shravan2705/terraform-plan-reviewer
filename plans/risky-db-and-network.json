@@ -1,0 +1,178 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.5",
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.orders",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "identifier": "orders-db",
+          "engine": "postgres",
+          "engine_version": "16.4",
+          "instance_class": "db.r6g.large",
+          "allocated_storage": 200,
+          "storage_encrypted": false,
+          "deletion_protection": false,
+          "skip_final_snapshot": true,
+          "tags": {
+            "team": "payments",
+            "env": "prod"
+          }
+        },
+        "after": {
+          "identifier": "orders-db",
+          "engine": "postgres",
+          "engine_version": "16.4",
+          "instance_class": "db.r6g.large",
+          "allocated_storage": 200,
+          "storage_encrypted": true,
+          "deletion_protection": false,
+          "skip_final_snapshot": true,
+          "tags": {
+            "team": "payments",
+            "env": "prod"
+          }
+        },
+        "after_unknown": {},
+        "replace_paths": [
+          [
+            "storage_encrypted"
+          ]
+        ]
+      }
+    },
+    {
+      "address": "aws_security_group_rule.bastion_ssh",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "bastion_ssh",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "cidr_blocks": [
+            "0.0.0.0/0"
+          ],
+          "security_group_id": "sg-0bastion0example",
+          "description": "temp ssh for debugging"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_security_group_rule.web_https",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "web_https",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "cidr_blocks": [
+            "0.0.0.0/0"
+          ],
+          "security_group_id": "sg-0web00example"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.reports",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "bucket": "example-shop-reports",
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after": {
+          "bucket": "example-shop-reports",
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_iam_policy.ci_deploy",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "ci_deploy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "ci-deploy",
+          "path": "/",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": [\"s3:GetObject\", \"s3:PutObject\"], \"Resource\": \"arn:aws:s3:::example-shop-assets/*\"}, {\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_instance.api",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "instance_type": "t3.medium",
+          "ami": "ami-0abc1234example",
+          "tags": {
+            "team": "payments",
+            "env": "prod"
+          }
+        },
+        "after": {
+          "instance_type": "t3.medium",
+          "ami": "ami-0abc1234example",
+          "tags": {
+            "team": "payments",
+            "env": "prod",
+            "cost_center": "cc-1042"
+          }
+        },
+        "after_unknown": {}
+      }
+    }
+  ]
+}

@@ -10,11 +10,12 @@ This agent reads the plan, runs **policy-as-code rules**, estimates the **cost c
 flagged resource, and writes a **pull-request comment** that explains what will actually happen and how to
 make the change safely. Its exit code can stop the apply in CI.
 
-```
-plan.json ─► plan_summary ─► run_policies + estimate_cost ─► show_change (each flagged resource) ─► PR comment
-                                   │
-                                   └─► verdict: APPROVE / REVIEW / BLOCK  (decided by rules, never by the model)
-```
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="A plan JSON file goes to the reviewer agent, which calls read-only tools. Policy rules, not the model, set the verdict. Approved plans continue to a pull request comment and apply; high-severity findings block the pipeline.">
+</picture>
 
 Python standard library only. Runs offline with no API key, using a scripted stand-in for the model.
 Add `--live` to have Claude write the review.
@@ -139,6 +140,15 @@ For real numbers, feed in your own price list or the output of a tool like Infra
 ```
 
 Exit codes: `0` APPROVE, `1` BLOCK, `2` REVIEW (treat as "needs an approver").
+
+## Security view
+
+How this project maps to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), including what it does **not** cover.
+
+| Risk | Control in this repo | Proof | Not covered |
+|---|---|---|---|
+| **ASI02 Tool Misuse** | Every tool is read-only, so the agent can inspect a plan but never apply it | `reviewer/tools.py` has no apply tool | Anything that runs after your CI job passes |
+| **ASI09 Human-Agent Trust Exploitation** | Rules set the verdict after the model finishes, so a persuasive "looks good" changes nothing | `test_model_cannot_approve_a_blocked_plan` | Text inside a plan can still mislead the written explanation |
 
 ## Project layout
 

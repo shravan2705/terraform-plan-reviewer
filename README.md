@@ -24,6 +24,8 @@ Add `--live` to have Claude write the review.
 
 ## Quick start
 
+You need Python 3.9 or newer. Nothing to install for the offline mode.
+
 ```bash
 git clone https://github.com/shravan2705/terraform-plan-reviewer
 cd terraform-plan-reviewer
@@ -39,8 +41,13 @@ On your own infrastructure:
 terraform plan -out plan.tfplan
 terraform show -json plan.tfplan > plan.json
 python3 review.py plan.json            # offline reviewer
-python3 review.py --live plan.json     # Claude (needs ANTHROPIC_API_KEY and `pip install anthropic`)
+
+pip install -r requirements.txt        # the anthropic SDK, only needed for --live
+ant auth login                         # or: export ANTHROPIC_API_KEY=...  (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
+python3 review.py --live plan.json     # Claude writes the review
 ```
+
+The exit code is the verdict, so a non-zero exit on the sample plans is expected.
 
 The sample plans in `plans/` are **made up** (example bucket names, fake IDs). Nothing points at a real account.
 
